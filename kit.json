@@ -1,0 +1,45 @@
+{
+  "id": "qwen4-cmp170hx",
+  "title": "Qwen4-35B-A3B NVFP4 + DFlash2 on CMP 170HX / A100 (64-80 GB)",
+  "amperegen_version": "0.4.1",
+  "default_port": 8000,
+  "model": {
+    "family": "qwen4",
+    "name": "Qwen4-35B-A3B-NVFP4",
+    "served_name": "Qwen4-35B-A3B-NVFP4",
+    "hf_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "local_dir": "Qwen4-35B-A3B-NVFP4",
+    "draft_hf_repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "draft_local_dir": "Qwen4-35B-A3B-Dflash2",
+    "spec_label": "DFlash2 (b=8)",
+    "vision": "27-layer native ViT (--vision on)"
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 170HX / A100 (64-80 GB HBM2e, sm_80)",
+    "min_vram_gb": 64,
+    "min_ram_gb": 32,
+    "disk_gb": 50,
+    "driver": "NVIDIA Driver 570+ (CUDA bundled in amperegen full release)",
+    "vram_note": "On 64 GB GPUs: `--ple-offload cpu --dense-fp8 on --kv-pool-gb 12` supports 512K context. On 80 GB GPUs (unlocked CMP 170HX / A100 80GB), you can switch to `--ple-offload gpu` to hold 100% of weights in HBM2e."
+  },
+  "args": [
+    "--ple-offload",
+    "cpu",
+    "--dense-fp8",
+    "on",
+    "--vision",
+    "on",
+    "--kv-pool-gb",
+    "12",
+    "--prefix-cache-slots",
+    "16",
+    "--chunked-prefill-size",
+    "8192",
+    "--context-length",
+    "524288",
+    "--max-running-requests",
+    "16",
+    "--block-size",
+    "8"
+  ]
+}
