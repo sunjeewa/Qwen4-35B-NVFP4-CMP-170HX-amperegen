@@ -2,7 +2,7 @@
 
 > **12K tok/s prefill, 349 tok/s avg decode (519 tok/s peak), 512K context, vision + built-in /dashboard**
 >
-> Powered by [**amperegen**](https://github.com/sunjeewa/amperegen) `v0.4.1` (bare-metal C++20 + CUDA single binary). Built by [@sunjeewa](https://github.com/sunjeewa).
+> Powered by [**amperegen**](https://github.com/sunjeewa/amperegen) `v0.5.3` (bare-metal C++20 + CUDA single binary). Built by [@sunjeewa](https://github.com/sunjeewa).
 
 A self-contained, zero-dependency serving kit for [`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) + [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
 
@@ -18,7 +18,7 @@ No CUDA Toolkit, no Python venv, no PyTorch, no Node.js, and no compiler require
 | **VRAM** | >= 64 GB (On 64 GB GPUs: `--ple-offload cpu --dense-fp8 on --kv-pool-gb 12` supports 512K context. On 80 GB GPUs (unlocked CMP 170HX / A100 80GB), you can switch to `--ple-offload gpu` to hold 100% of weights in HBM2e.) |
 | **System RAM** | >= 32 GB |
 | **Disk** | ~50 GB free |
-| **Driver** | NVIDIA Driver 570+ (CUDA bundled in amperegen full release) |
+| **Driver** | Latest NVIDIA Driver (580+ on Windows / 570+ on Linux; CUDA + MSVC runtime bundled) |
 | **Speculative decoding** | DFlash2 (b=8) |
 | **Vision** | 27-layer native ViT (--vision on) |
 
@@ -30,7 +30,7 @@ Everything stays inside this folder (`runtime/` and `models/`). Nothing is insta
 
 1. Clone this repo or click **Code -> Download ZIP** and extract it.
 2. Double-click **`windows\START-HERE.bat`**.
-   - Downloads the prebuilt `amperegen v0.4.1` Windows full ZIP (cuBLAS + cuBLASLt bundled).
+   - Downloads the prebuilt `amperegen v0.5.3` Windows full ZIP (cuBLAS + cuBLASLt bundled).
    - Downloads the model + drafter safetensors from Hugging Face with automatic resume (closing the window or rebooting picks up where it left off).
    - Starts the OpenAI API server on `http://127.0.0.1:8000/v1` and opens **`http://127.0.0.1:8000/dashboard`** in your browser.
 3. Every day after that, double-click **`windows\start.bat`** (starts immediately with no downloads). Stop with `Ctrl+C` or **`windows\stop.bat`**.

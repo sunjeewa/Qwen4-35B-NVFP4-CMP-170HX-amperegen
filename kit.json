@@ -1,7 +1,7 @@
 {
   "id": "qwen4-cmp170hx",
   "title": "Qwen4-35B-A3B NVFP4 + DFlash2 on CMP 170HX / A100 (64-80 GB)",
-  "amperegen_version": "0.4.1",
+  "amperegen_version": "0.5.3",
   "default_port": 8000,
   "model": {
     "family": "qwen4",
@@ -19,7 +19,7 @@
     "min_vram_gb": 64,
     "min_ram_gb": 32,
     "disk_gb": 50,
-    "driver": "NVIDIA Driver 570+ (CUDA bundled in amperegen full release)",
+    "driver": "Latest NVIDIA Driver (580+ on Windows / 570+ on Linux; CUDA + MSVC runtime bundled)",
     "vram_note": "On 64 GB GPUs: `--ple-offload cpu --dense-fp8 on --kv-pool-gb 12` supports 512K context. On 80 GB GPUs (unlocked CMP 170HX / A100 80GB), you can switch to `--ple-offload gpu` to hold 100% of weights in HBM2e."
   },
   "args": [

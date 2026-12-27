@@ -169,7 +169,8 @@ $LaunchArgs = @(
 if ($DraftDir) {
     $LaunchArgs += @("--draft-path", $DraftDir)
 }
-foreach ($a in $Kit.args) {
+$SelectedArgs = if ($Kit.windows_args) { $Kit.windows_args } else { $Kit.args }
+foreach ($a in $SelectedArgs) {
     $LaunchArgs += [string]$a
 }
 
